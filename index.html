@@ -3,59 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quick Desk Productivity Hub</title>
+    <title>Nexus Desk | Productivity Hub</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <header>
+    <div class="particles-container" id="particles-js"></div>
+    <div class="glass-container">
+        <header class="glass-header">
             <div class="header-content">
                 <div class="logo">
-                    <i class="fas fa-rocket"></i>
-                    <h1>Quick Desk <span>Productivity Hub</span></h1>
+                    <div class="logo-icon animate__animated animate__pulse animate__infinite">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <h1 class="logo-text">
+                        <span class="logo-main">Nexus</span>
+                        <span class="logo-sub">Productivity Hub</span>
+                    </h1>
                 </div>
                 <div class="date-display">
-                    <div id="current-date"></div>
-                    <div id="current-time"></div>
+                    <div id="current-date" class="digital-date"></div>
+                    <div id="current-time" class="digital-clock"></div>
+                    <div class="weather-widget">
+                        <i class="fas fa-cloud-sun"></i>
+                        <span id="weather-temp">24°C</span>
+                    </div>
                 </div>
             </div>
         </header>
         
         <div class="dashboard">
             <!-- Quick Access Section -->
-            <section class="quick-access">
+            <section class="quick-access glass-card">
                 <div class="quick-links">
                     <h2><i class="fas fa-bolt"></i> Quick Links</h2>
                     <div class="links-grid">
                         <a href="https://mail.google.com" target="_blank" class="quick-link">
-                            <i class="fas fa-envelope"></i>
+                            <div class="link-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
                             <span>Gmail</span>
                         </a>
                         <a href="https://calendar.google.com" target="_blank" class="quick-link">
-                            <i class="fas fa-calendar-alt"></i>
+                            <div class="link-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
                             <span>Calendar</span>
                         </a>
                         <a href="https://drive.google.com" target="_blank" class="quick-link">
-                            <i class="fas fa-folder"></i>
+                            <div class="link-icon">
+                                <i class="fas fa-folder"></i>
+                            </div>
                             <span>Drive</span>
                         </a>
                         <a href="https://github.com" target="_blank" class="quick-link">
-                            <i class="fas fa-code-branch"></i>
+                            <div class="link-icon">
+                                <i class="fas fa-code-branch"></i>
+                            </div>
                             <span>GitHub</span>
+                        </a>
+                        <a href="https://trello.com" target="_blank" class="quick-link">
+                            <div class="link-icon">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <span>Trello</span>
+                        </a>
+                        <a href="https://notion.so" target="_blank" class="quick-link">
+                            <div class="link-icon">
+                                <i class="fas fa-sticky-note"></i>
+                            </div>
+                            <span>Notion</span>
                         </a>
                     </div>
                 </div>
                 <div class="daily-quote">
                     <h2><i class="fas fa-quote-left"></i> Daily Inspiration</h2>
-                    <blockquote id="quote-text">"Productivity is never an accident. It is always the result of a commitment to excellence, intelligent planning, and focused effort."</blockquote>
-                    <cite id="quote-author">- Paul J. Meyer</cite>
+                    <div class="quote-container">
+                        <blockquote id="quote-text">"Productivity is never an accident. It is always the result of a commitment to excellence, intelligent planning, and focused effort."</blockquote>
+                        <cite id="quote-author">- Paul J. Meyer</cite>
+                    </div>
+                    <button id="new-quote" class="glow-button">New Quote</button>
                 </div>
             </section>
             
             <!-- Main Productivity Tools -->
-            <section class="todo-section">
+            <section class="todo-section glass-card">
                 <div class="section-header">
                     <h2><i class="fas fa-tasks"></i> To-Do List</h2>
                     <div class="task-stats" id="todo-stats">0 tasks</div>
@@ -63,7 +97,7 @@
                 <div class="todo-container">
                     <div class="todo-input">
                         <input type="text" id="todo-input" placeholder="Add a new task...">
-                        <button id="add-todo"><i class="fas fa-plus"></i></button>
+                        <button id="add-todo" class="add-button"><i class="fas fa-plus"></i></button>
                     </div>
                     <div class="todo-filters">
                         <button class="filter-btn active" data-filter="all">All</button>
@@ -74,7 +108,7 @@
                 </div>
             </section>
             
-            <section class="notes-section">
+            <section class="notes-section glass-card">
                 <div class="section-header">
                     <h2><i class="fas fa-sticky-note"></i> Quick Notes</h2>
                     <div class="note-stats" id="note-stats">0 notes</div>
@@ -82,13 +116,13 @@
                 <div class="notes-container">
                     <div class="note">
                         <textarea placeholder="Type your note here..." class="note-content"></textarea>
-                        <button class="add-note"><i class="fas fa-plus"></i> Add Note</button>
+                        <button class="add-note glow-button"><i class="fas fa-plus"></i> Add Note</button>
                     </div>
                     <div id="notes-board"></div>
                 </div>
             </section>
             
-            <section class="pomodoro-section">
+            <section class="pomodoro-section glass-card">
                 <div class="section-header">
                     <h2><i class="fas fa-clock"></i> Pomodoro Timer</h2>
                     <div class="timer-mode" id="timer-mode">Focus</div>
@@ -96,9 +130,9 @@
                 <div class="pomodoro-container">
                     <div class="timer-display" id="timer">25:00</div>
                     <div class="timer-controls">
-                        <button id="start-timer"><i class="fas fa-play"></i> Start</button>
-                        <button id="pause-timer"><i class="fas fa-pause"></i> Pause</button>
-                        <button id="reset-timer"><i class="fas fa-redo"></i> Reset</button>
+                        <button id="start-timer" class="control-button start"><i class="fas fa-play"></i> Start</button>
+                        <button id="pause-timer" class="control-button pause"><i class="fas fa-pause"></i> Pause</button>
+                        <button id="reset-timer" class="control-button reset"><i class="fas fa-redo"></i> Reset</button>
                     </div>
                     <div class="timer-settings">
                         <div class="setting">
@@ -116,7 +150,7 @@
                 </div>
             </section>
             
-            <section class="habit-tracker">
+            <section class="habit-tracker glass-card">
                 <div class="section-header">
                     <h2><i class="fas fa-calendar-check"></i> Habit Tracker</h2>
                     <div class="habit-stats" id="habit-stats">0 habits</div>
@@ -124,7 +158,7 @@
                 <div class="habit-container">
                     <div class="habit-input">
                         <input type="text" id="habit-input" placeholder="Add a new habit...">
-                        <button id="add-habit"><i class="fas fa-plus"></i></button>
+                        <button id="add-habit" class="add-button"><i class="fas fa-plus"></i></button>
                     </div>
                     <div class="week-header">
                         <div class="day">Mon</div>
@@ -139,7 +173,7 @@
                 </div>
             </section>
             
-            <section class="eisenhower-matrix">
+            <section class="eisenhower-matrix glass-card">
                 <div class="section-header">
                     <h2><i class="fas fa-th"></i> Eisenhower Matrix</h2>
                     <div class="matrix-stats" id="matrix-stats">0 tasks</div>
@@ -168,14 +202,14 @@
                 </div>
             </section>
             
-            <section class="time-blocker">
+            <section class="time-blocker glass-card">
                 <div class="section-header">
                     <h2><i class="fas fa-calendar-day"></i> Time Blocking</h2>
                     <div class="timeblock-stats" id="timeblock-stats">0 blocks</div>
                 </div>
                 <div class="time-block-container">
                     <div class="time-block-controls">
-                        <button id="add-time-block"><i class="fas fa-plus"></i> Add Time Block</button>
+                        <button id="add-time-block" class="glow-button"><i class="fas fa-plus"></i> Add Time Block</button>
                         <select id="time-block-duration">
                             <option value="15">15 min</option>
                             <option value="30">30 min</option>
@@ -189,7 +223,7 @@
                 </div>
             </section>
             
-            <section class="focus-music">
+            <section class="focus-music glass-card">
                 <div class="section-header">
                     <h2><i class="fas fa-music"></i> Focus Sounds</h2>
                     <div class="music-status" id="music-status">Not playing</div>
@@ -200,12 +234,14 @@
                         <button data-sound="forest"><i class="fas fa-tree"></i> Forest</button>
                         <button data-sound="coffee"><i class="fas fa-coffee"></i> Coffee Shop</button>
                         <button data-sound="white"><i class="fas fa-wind"></i> White Noise</button>
+                        <button data-sound="waves"><i class="fas fa-water"></i> Ocean Waves</button>
+                        <button data-sound="fireplace"><i class="fas fa-fire"></i> Fireplace</button>
                     </div>
                     <audio id="audio-player" loop></audio>
                     <div class="player-controls">
-                        <button id="play-music"><i class="fas fa-play"></i></button>
-                        <button id="pause-music"><i class="fas fa-pause"></i></button>
-                        <button id="stop-music"><i class="fas fa-stop"></i></button>
+                        <button id="play-music" class="control-button start"><i class="fas fa-play"></i></button>
+                        <button id="pause-music" class="control-button pause"><i class="fas fa-pause"></i></button>
+                        <button id="stop-music" class="control-button reset"><i class="fas fa-stop"></i></button>
                     </div>
                     <div class="volume-control">
                         <i class="fas fa-volume-down"></i>
@@ -215,7 +251,7 @@
                 </div>
             </section>
             
-            <section class="energy-tracker">
+            <section class="energy-tracker glass-card">
                 <div class="section-header">
                     <h2><i class="fas fa-battery-three-quarters"></i> Energy Levels</h2>
                     <div class="energy-status" id="energy-status">No data</div>
@@ -235,7 +271,7 @@
                 </div>
             </section>
             
-            <section class="weekly-review">
+            <section class="weekly-review glass-card">
                 <div class="section-header">
                     <h2><i class="fas fa-clipboard-check"></i> Weekly Review</h2>
                     <div class="review-status" id="review-status">Not completed</div>
@@ -257,10 +293,10 @@
                         <input type="text" class="review-input" placeholder="Add goal...">
                     </div>
                 </div>
-                <button id="complete-review"><i class="fas fa-check-circle"></i> Complete Review</button>
+                <button id="complete-review" class="glow-button"><i class="fas fa-check-circle"></i> Complete Review</button>
             </section>
             
-            <section class="productivity-tools">
+            <section class="productivity-tools glass-card">
                 <div class="section-header">
                     <h2><i class="fas fa-tools"></i> Productivity Tools</h2>
                 </div>
@@ -290,6 +326,9 @@
         </div>
     </div>
 
+    <div class="floating-notification" id="notification"></div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
